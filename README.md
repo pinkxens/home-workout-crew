@@ -8,20 +8,27 @@ workouts, Saturday and Sunday rest, and new weeks get appended over time.
 ## Structure
 
 ```
-index.html               Primary page: the workout calendar
-css/style.css             All styling (CSS custom properties at the top;
-                          edit colors/fonts there)
-js/data.js                 The workout plan data. Edit this file to add weeks,
-                          swap a video, or change notes; the calendar
-                          re-renders from this automatically.
-js/calendar.js             Renders the week/day grid from data.js
-js/modal.js                 Powers the click-to-expand embedded video player
-pages/watch-party.html      The daily 6:30 AM ET call: join button, Meet link
-pages/safety.html           Standing-workout safety guide and modifications
-pages/survey.html           Group feedback survey (currently a coming-soon placeholder)
-pages/resources.html        Body measurement template and other links
-pages/guidelines.html       Getting started (photos, measurements, dietary
-                          tracking) and the participation/liability disclaimer
+index.html                  Primary page: the active workout calendar
+css/style.css                All styling (CSS custom properties at the top;
+                            edit colors/fonts there)
+js/data.js                   The active plan's data. Edit this file to add weeks,
+                            swap a video, or change notes; the calendar
+                            re-renders from this automatically.
+js/archive-november.js       The completed November 1-30, 2026 calendar, kept
+                            exactly as it ran. Not loaded by index.html; only
+                            by pages/archive-november.html.
+js/calendar.js                Renders the week/day grid from whichever data
+                            file (js/data.js or js/archive-november.js) the
+                            page loads
+js/modal.js                   Powers the click-to-expand embedded video player
+pages/archive-november.html   The archived November calendar: still fully
+                            clickable, just not the active schedule anymore
+pages/watch-party.html        The daily 6:30 AM ET call: join button, Meet link
+pages/safety.html             Standing-workout safety guide and modifications
+pages/survey.html             Group feedback survey (currently a coming-soon placeholder)
+pages/resources.html          Body measurement template and other links
+pages/guidelines.html         Getting started (photos, measurements, dietary
+                            tracking) and the participation/liability disclaimer
 ```
 
 ## The Google Meet link and call time
@@ -38,7 +45,7 @@ or host the folder on any static host (GitHub Pages, Netlify, Vercel, S3,
 etc.). Every internal link is a relative path, so the whole folder can be
 moved or renamed freely.
 
-## Editing the plan
+## Editing the active plan
 
 Open `js/data.js`. Each week is an object with a `days` map keyed by weekday
 name. A workout day looks like:
@@ -56,24 +63,26 @@ A rest day is just `REST` (a shared constant). For a one-off non-workout day
 that isn't a weekend rest day (a holiday, an optional independent reset),
 use `{ off: true, label: "...", note: "..." }` instead; it renders as a
 plain, non-clickable card with that label and note, distinct from both
-`REST` and the "not yet scheduled" placeholder. See week 4 (Thanksgiving
-week) for an example.
+`REST` and the "not yet scheduled" placeholder. See the Christmas and New
+Year's weeks for an example.
 
 Leaving a day out of a week's `days` object entirely renders it as an open
 "not yet scheduled" placeholder, as long as that day falls within
 `PLAN_START_DATE`/`PLAN_END_DATE` (see below); a day outside that range
-(like Tuesday through Saturday of week 5 here) isn't rendered at all.
+(like Saturday of the final week here) isn't rendered at all.
 
 Weeks run Sunday through Saturday (`WEEKDAY_ORDER` starts with `"Sunday"`),
-so the calendar's first displayed day is Sunday, November 1, 2026. The
-calendar only shows one month at a time right now: `PLAN_END_DATE` (also at
-the top of `js/data.js`) caps the last displayed day at November 30, 2026,
-so the final week block stops cleanly there instead of spilling into
-December placeholders. To extend the plan, move `PLAN_END_DATE` forward
-and fill in the new days. Add a new week block with `week:` bumped by one,
-and the calendar picks it up automatically, dates included, based on
-`PLAN_START_DATE`: by default a week's Sunday is `PLAN_START_DATE` plus 7
-days times `(week number - 1)`, assuming no gaps between weeks.
+so the calendar's first displayed day is Monday, December 7, 2026 (the
+Sunday before it, December 6, is in range but has no entry since the plan
+starts mid-week). The calendar only shows one stretch at a time right now:
+`PLAN_END_DATE` (also at the top of `js/data.js`) caps the last displayed
+day at January 8, 2027, so the final week block stops cleanly there instead
+of spilling further into January placeholders. To extend the plan, move
+`PLAN_END_DATE` forward and fill in the new days. Add a new week block with
+`week:` bumped by one, and the calendar picks it up automatically, dates
+included, based on `PLAN_START_DATE`: by default a week's Sunday is
+`PLAN_START_DATE` plus 7 days times `(week number - 1)`, assuming no gaps
+between weeks.
 
 If there's ever a stretch with no scheduled activity, give the next week an
 explicit `startDate` (its Sunday, `"YYYY-MM-DD"`) instead of relying on the
@@ -83,6 +92,28 @@ for the pattern (every week currently sets `startDate` explicitly).
 
 To embed a YouTube *playlist* instead of a single video, use `playlistId`
 instead of `videoId`.
+
+## Archiving a finished calendar
+
+When a plan's run ends and a new one starts (as happened moving from
+November into the current December-January plan), the finished calendar
+isn't deleted: it's moved to its own data file and page so people can still
+revisit it.
+
+1. Copy the old `js/data.js` to a new file, e.g. `js/archive-<name>.js`,
+   and leave its `PLAN_START_DATE`/`PLAN_END_DATE`/`WEEKS`/etc. untouched.
+2. Copy `pages/archive-november.html` as a template for the new archive
+   page: same header/nav/call-banner/modal markup, same `css/style.css`
+   and `js/modal.js` and `js/calendar.js`, but pointing its last `<script>`
+   tag at the new archive data file instead.
+3. Add a link to the new archive page from the current `index.html`
+   (the `.archive-banner` box is there for exactly this), and start a fresh
+   `js/data.js` and updated hero text for the new active plan.
+
+`js/calendar.js` is shared by every calendar page (active or archived); it
+just reads whichever data file's globals (`PLAN_START_DATE`, `WEEKS`, etc.)
+happen to be loaded on that page, and skips rendering the guidelines list
+if a page (like an archive page) doesn't have one.
 
 ## The survey
 

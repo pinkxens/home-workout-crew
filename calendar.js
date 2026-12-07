@@ -1,6 +1,7 @@
 /* ============================================================
    Calendar rendering: builds the week-by-week grid from
-   js/data.js and wires up the video modal.
+   js/data.js (or js/archive-november.js on the archive page)
+   and wires up the video modal.
    ============================================================ */
 
 function formatDate(date) {
@@ -120,6 +121,7 @@ function renderWeeks() {
 
 function renderGuidelines() {
   const list = document.getElementById("guidelines-list");
+  if (!list) return; // not every page that uses this script shows guidelines (e.g. the archive page)
   GUIDELINES.forEach((g) => {
     const li = document.createElement("li");
     li.textContent = g;

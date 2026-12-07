@@ -1,29 +1,33 @@
 /* ============================================================
    Workout plan data
    ------------------------------------------------------------
-   Current schedule: one calendar, Sunday November 1 through
-   Monday November 30, 2026. Weekly pattern: Sunday rest, Monday
-   Dance, Tuesday Strength, Wednesday Pilates/Barre (reset),
+   Current schedule: one calendar, Monday December 7, 2026
+   through Friday January 8, 2027. Weekly pattern: Sunday rest,
+   Monday Dance, Tuesday Strength, Wednesday Pilates (reset),
    Thursday Cardio/Full Body, Friday Abs/Core, Saturday rest,
-   with some day-to-day variation based on whatever videos are
-   available.
+   with Christmas Eve/Day and New Year's Eve/Day off.
 
    Weeks run Sunday through Saturday (the U.S. calendar
    convention), so each week's anchor day is a Sunday.
 
    The calendar only displays days between PLAN_START_DATE and
    PLAN_END_DATE (inclusive); js/calendar.js skips rendering any
-   day outside that range, so the final week block (which would
-   otherwise run into December) stops cleanly at November 30.
+   day outside that range, so the first week block (which would
+   otherwise start in late November/early December) begins
+   cleanly on December 7, and the final week stops at January 8.
 
-   To extend the plan past November 30, move PLAN_END_DATE
-   forward and add the new days/weeks; the calendar renders from
-   this data automatically, dates included. By default a week's
-   Sunday is computed from PLAN_START_DATE plus 7 days per week
-   number, assuming no gaps. If there's a gap (a stretch with no
-   scheduled activity), give that week an explicit `startDate`
-   (YYYY-MM-DD, its Sunday) instead of relying on the week number;
-   that overrides the automatic calculation for that week only.
+   The November 1 to 30, 2026 calendar that ran before this one
+   is preserved at pages/archive-november.html / js/archive-
+   november.js, and is still fully interactive there.
+
+   To extend the plan past January 8, move PLAN_END_DATE forward
+   and add the new days/weeks; the calendar renders from this
+   data automatically, dates included. By default a week's Sunday
+   is computed from PLAN_START_DATE plus 7 days per week number,
+   assuming no gaps. If there's a gap, give that week an explicit
+   `startDate` (YYYY-MM-DD, its Sunday) instead of relying on the
+   week number; that overrides the automatic calculation for that
+   week only.
 
    For a one-off non-workout day that isn't a weekend rest day (a
    holiday, an optional independent reset), use
@@ -38,37 +42,37 @@
    ============================================================ */
 
 // Sunday of Week 1, in YYYY-MM-DD form.
-const PLAN_START_DATE = "2026-11-01";
+const PLAN_START_DATE = "2026-12-07";
 
 // Last date the calendar should display (inclusive), in YYYY-MM-DD form.
-const PLAN_END_DATE = "2026-11-30";
+const PLAN_END_DATE = "2027-01-08";
 
 const WEEKDAY_ORDER = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
 // type -> controls the pill color (see css `.cat-*` classes)
 // category -> the label actually shown on the card
 const VIDEOS = {
-  joDanceBrunoMars: { type: "dance", category: "Grow with Jo Dance", videoId: "hjW2YqViE0M", title: "Bruno Mars Beginner Dance Party" },
-  joStrengthPilatesAbs: { type: "strength", category: "Grow with Jo Strength", videoId: "H4ynOuuT8w4", title: "Full-Body Dumbbell Strength and Standing Pilates Abs" },
-
-  // November 2026 lineup (confirmed schedule).
-  joReggaetonLowImpact: { type: "dance", category: "Grow with Jo Dance", videoId: "SUZSmgYJN8U", title: "Reggaeton Dance Party (Low Impact)" },
-  youfirstLondonFullBodyTabata: { type: "cardio", category: "You1stLondon Cardio", videoId: "_iRmFwh3KlU", title: "20-Minute Full Body Tabata HIIT" },
-  joDay1FullBody: { type: "strength", category: "Grow with Jo Strength", videoId: "tHlsF-ZBhEE", title: "Full Body Cardio & Weights (Day 1)" },
-  joBeginnerPilatesWalk: { type: "pilates", category: "Grow with Jo Pilates", videoId: "3-Obdk1jjjQ", title: "Beginner Pilates Walk" },
-  eleniFitFullBody: { type: "cardio", category: "Eleni Fit Cardio", videoId: "jFg0KkNuA70", title: "20-Minute Standing Full Body Workout for Beginners" },
-  youfirstLondonBeginnerAbs: { type: "cardio", category: "You1stLondon Cardio", videoId: "DWqyEIdfhF0", title: "20-Minute Standing Abs (Beginner Friendly)" },
-  afroleticsDance: { type: "dance", category: "Afroletics Dance", videoId: "WPq685nPIiY", title: "25-Minute Afro Dance Cardio" },
-  youfirstLondonStandingAbs2: { type: "cardio", category: "You1stLondon Cardio", videoId: "ayA3MayxRh0", title: "20-Minute Standing Abs Workout" },
-  eleniFitCardioAbs: { type: "cardio", category: "Eleni Fit Cardio", videoId: "C3oS4M2T04k", title: "30-Minute Standing Cardio Abs", note: "No jumping, no squats." },
-  upToTheBeatYogaColdplay: { type: "yoga", category: "Up to the BEat Fit Yoga", videoId: "c7E1UJoYGA8", title: "Standing Yoga Flow (Coldplay Hits)" },
-  seniorShapeBarre: { type: "pilates", category: "SeniorShape Barre", videoId: "FjKP298SV68", title: "Total Body Barre Workout (No Equipment)" },
-  popsugarBollywoodDance: { type: "dance", category: "POPSUGAR Dance", videoId: "2TtctR6OlvQ", title: "30-Minute Bollywood Dance Cardio (with Kavita Rao)" },
-  growwithjoStrengthVol2: { type: "strength", category: "Grow with Jo Strength", videoId: "VzwFkiZFjQo", title: "Strength, Core & Cardio (20-10-5 Method)" },
-  taraAfroPilates: { type: "pilates", category: "Tara's Body Pilates", videoId: "lvXnwDcbbaY", title: "Afro Pilates: Core, Legs & Full Body (Low Impact)" },
-  youfirstLondonFullBodyTabata2: { type: "cardio", category: "You1stLondon Cardio", videoId: "9envibSXSBQ", title: "20-Minute Full Body Tabata" },
-  popsugarBoxingDance: { type: "dance", category: "POPSUGAR Dance", videoId: "PCbtJB2gs2U", title: "Boxing-Inspired Dance Workout (15 Minutes)" },
-  growwithjoStrength20Min: { type: "strength", category: "Grow with Jo Strength", videoId: "hXBE20_RGfU", title: "20-Minute Strength Training" }
+  fitFabDanceCardio: { type: "dance", category: "Fit & Fab Dance", videoId: "CKlbPdnLbTI", title: "Dance Cardio Workout", note: "About 32 minutes. No equipment needed." },
+  growWithJoStandingStrengthCore: { type: "strength", category: "Grow with Jo Strength", videoId: "TtpH3yJxVuE", title: "Standing Strength & Core", note: "About 24 minutes. Grab a pair of dumbbells." },
+  growWithJoFullBodyStandingPilates: { type: "pilates", category: "Grow with Jo Pilates", videoId: "0yn2hms1Uwc", title: "Full Body Standing Pilates", note: "About 12 minutes. No equipment, a calming flow." },
+  standingPilatesLowImpactHiit: { type: "cardio", category: "Full Body / HIIT", videoId: "_eCWy383FIQ", title: "Standing Pilates-Style Low-Impact HIIT", note: "About 20 minutes. No equipment; provisional pick, channel unconfirmed." },
+  you1stLondonFireUpYourCore: { type: "strength", category: "You1stLondon Core", videoId: "QXW01rXS2oo", title: "Standing Abs: Fire Up Your Core", note: "About 20 minutes. Modify as needed." },
+  japaneseWalking5000Steps: { type: "mobility", category: "Fun Cardio & Dance", videoId: "A79WXnaZ7Fo", title: "Japanese Walking: 5,000 Steps", note: "Pace to be assessed as a group. No equipment; channel unconfirmed." },
+  eleniFitStandingCardioStrength: { type: "strength", category: "Eleni Fit Strength", videoId: "X1tMY20iKrY", title: "Standing Cardio + Strength", note: "About 33 minutes. Grab a pair of dumbbells." },
+  eleniFitStandingMorningPilates: { type: "pilates", category: "Eleni Fit Pilates", videoId: "sWUWf7oWAEM", title: "Standing Morning Pilates", note: "About 24 minutes. No equipment." },
+  juiceToyaDumbbellBodyweightHiit: { type: "cardio", category: "Full Body / HIIT", videoId: "El3AyikL0Bg", title: "Standing Dumbbell & Bodyweight HIIT", note: "About 30 minutes. Grab a pair of dumbbells." },
+  you1stLondonStandingAbs: { type: "strength", category: "You1stLondon Core", videoId: "nC1VpkyyGFU", title: "Standing Abs", note: "About 20 minutes. No equipment." },
+  upToTheBeatDuaLipaCardio: { type: "dance", category: "Up to the BEat Fit Dance", videoId: "4TBV3dLVU08", title: "Dua Lipa Cardio Dance", note: "About 30 minutes. No equipment." },
+  growWithJoCardioStrengthBeat: { type: "strength", category: "Grow with Jo Strength", videoId: "rweBMn9c3uM", title: "Cardio Strength to the Beat", note: "About 32 minutes. Light dumbbells." },
+  eleniFitStandingWalkingPilates: { type: "pilates", category: "Eleni Fit Pilates", videoId: "OnU-gmZUreA", title: "Standing Walking Pilates", note: "About 33 minutes. Optional light dumbbells, feel free to skip them for a true reset day." },
+  fitnessMarshallSweatSession: { type: "dance", category: "Fitness Marshall Dance", videoId: "Z7QGF4l9buc", title: "Sweat Session: Day 2", note: "About 30 minutes. Preview the choreography ahead of time if you like." },
+  growWithJoStandingDumbbellWorkout: { type: "strength", category: "Grow with Jo Strength", videoId: "fISuclX9Dbk", title: "Full Body Standing Dumbbell Workout", note: "About 30 minutes. Grab a pair of dumbbells." },
+  eleniFitStandingPilatesFullBody: { type: "pilates", category: "Eleni Fit Pilates", videoId: "e2cJHRo-6R0", title: "Standing Pilates (Full Body)", note: "About 33 minutes. No equipment." },
+  growWithJoJloDanceParty: { type: "dance", category: "Grow with Jo Dance", videoId: "C70NlH2Qhlg", title: "JLo-Inspired Dance Party", note: "About 17 minutes. No equipment." },
+  juiceToyaStandingDumbbellStrength: { type: "strength", category: "Juice & Toya Strength", videoId: "-vGcK_1glIk", title: "Standing Dumbbell Strength", note: "About 33 minutes. Grab a pair of dumbbells." },
+  eleniFitStandingMorningPilates12: { type: "pilates", category: "Eleni Fit Pilates", videoId: "mlkQcPQHBE0", title: "Standing Morning Pilates (12 Minutes)", note: "About 12 minutes. No equipment." },
+  eleniFitBeginnerStandingWorkout: { type: "cardio", category: "Full Body / HIIT", videoId: "yniZSd9_TSM", title: "Beginner Standing Workout (No Jumping)", note: "About 20 minutes. No equipment, total-beginner friendly." },
+  eleniFitStandingAbs: { type: "strength", category: "Eleni Fit Core", videoId: "vKUiPJQ4Ijs", title: "Standing Abs Workout", note: "About 21 minutes. No equipment." }
 };
 
 const REST = { rest: true };
@@ -76,68 +80,72 @@ const REST = { rest: true };
 const WEEKS = [
   {
     week: 1,
-    title: "November 1 to 7",
-    startDate: "2026-11-01",
+    title: "December 7 to 13",
+    startDate: "2026-12-06",
     days: {
       Sunday: REST,
-      Monday: { ...VIDEOS.joReggaetonLowImpact },
-      Tuesday: { ...VIDEOS.joDay1FullBody },
-      Wednesday: { ...VIDEOS.seniorShapeBarre },
-      Thursday: { ...VIDEOS.eleniFitFullBody },
-      Friday: { ...VIDEOS.youfirstLondonBeginnerAbs },
+      Monday: { ...VIDEOS.fitFabDanceCardio },
+      Tuesday: { ...VIDEOS.growWithJoStandingStrengthCore },
+      Wednesday: { ...VIDEOS.growWithJoFullBodyStandingPilates },
+      Thursday: { ...VIDEOS.standingPilatesLowImpactHiit },
+      Friday: { ...VIDEOS.you1stLondonFireUpYourCore },
       Saturday: REST
     }
   },
   {
     week: 2,
-    title: "November 8 to 14",
-    startDate: "2026-11-08",
+    title: "December 14 to 20",
+    startDate: "2026-12-13",
     days: {
       Sunday: REST,
-      Monday: { ...VIDEOS.popsugarBollywoodDance },
-      Tuesday: { ...VIDEOS.joStrengthPilatesAbs },
-      Wednesday: { ...VIDEOS.upToTheBeatYogaColdplay },
-      Thursday: { ...VIDEOS.youfirstLondonFullBodyTabata },
-      Friday: { ...VIDEOS.youfirstLondonStandingAbs2 },
+      Monday: { ...VIDEOS.japaneseWalking5000Steps },
+      Tuesday: { ...VIDEOS.eleniFitStandingCardioStrength },
+      Wednesday: { ...VIDEOS.eleniFitStandingMorningPilates },
+      Thursday: { ...VIDEOS.juiceToyaDumbbellBodyweightHiit },
+      Friday: { ...VIDEOS.you1stLondonStandingAbs },
       Saturday: REST
     }
   },
   {
     week: 3,
-    title: "November 15 to 21",
-    startDate: "2026-11-15",
+    title: "December 21 to 27 (Christmas week)",
+    startDate: "2026-12-20",
     days: {
       Sunday: REST,
-      Monday: { ...VIDEOS.afroleticsDance },
-      Tuesday: { ...VIDEOS.growwithjoStrengthVol2 },
-      Wednesday: { ...VIDEOS.taraAfroPilates },
-      Thursday: { ...VIDEOS.youfirstLondonFullBodyTabata2 },
-      Friday: { ...VIDEOS.eleniFitCardioAbs },
+      Monday: { ...VIDEOS.upToTheBeatDuaLipaCardio },
+      Tuesday: { ...VIDEOS.growWithJoCardioStrengthBeat },
+      Wednesday: { ...VIDEOS.eleniFitStandingWalkingPilates },
+      Thursday: { off: true, label: "Christmas Eve: no workout", note: "No live group call or scheduled workout today. Enjoy the holiday!" },
+      Friday: { off: true, label: "Christmas Day: no workout", note: "No live group call or scheduled workout today. Enjoy the holiday!" },
       Saturday: REST
     }
   },
   {
     week: 4,
-    title: "November 22 to 28 (Thanksgiving week)",
-    startDate: "2026-11-22",
+    title: "December 28 to January 3 (New Year's week)",
+    startDate: "2026-12-27",
     days: {
       Sunday: REST,
-      Monday: { ...VIDEOS.popsugarBoxingDance },
-      Tuesday: { ...VIDEOS.growwithjoStrength20Min },
-      Wednesday: { ...VIDEOS.joBeginnerPilatesWalk },
-      Thursday: { off: true, label: "Thanksgiving: no workout", note: "No live group call or scheduled workout today." },
-      Friday: { off: true, label: "Day after Thanksgiving: no workout", note: "No live group call or scheduled workout today." },
+      Monday: { ...VIDEOS.fitnessMarshallSweatSession },
+      Tuesday: { ...VIDEOS.growWithJoStandingDumbbellWorkout },
+      Wednesday: { ...VIDEOS.eleniFitStandingPilatesFullBody },
+      Thursday: { off: true, label: "New Year's Eve: no workout", note: "No live group call or scheduled workout today. Enjoy the holiday!" },
+      Friday: { off: true, label: "New Year's Day: no workout", note: "No live group call or scheduled workout today. Enjoy the holiday!" },
       Saturday: REST
     }
   },
   {
     week: 5,
-    title: "November 29 and 30",
-    startDate: "2026-11-29",
+    title: "January 4 to 8",
+    startDate: "2027-01-03",
     days: {
       Sunday: REST,
-      Monday: { ...VIDEOS.joDanceBrunoMars }
-      // This is the last week of the plan: Tuesday Dec 1 onward is
+      Monday: { ...VIDEOS.growWithJoJloDanceParty },
+      Tuesday: { ...VIDEOS.juiceToyaStandingDumbbellStrength },
+      Wednesday: { ...VIDEOS.eleniFitStandingMorningPilates12 },
+      Thursday: { ...VIDEOS.eleniFitBeginnerStandingWorkout },
+      Friday: { ...VIDEOS.eleniFitStandingAbs }
+      // This is the last week of the plan: Saturday Jan 9 onward is
       // intentionally not included. See PLAN_END_DATE above.
     }
   }
