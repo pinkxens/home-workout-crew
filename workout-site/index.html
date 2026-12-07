@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Workout Crew: Workout Calendar</title>
+  <meta name="description" content="A no-login, all-levels home workout calendar for the Home Workout Crew group." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-emoji">🏋️</span>
+        <span>Home Workout Crew</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a class="nav-link is-active" href="index.html">Calendar</a>
+        <a class="nav-link" href="pages/watch-party.html">Watch Party</a>
+        <a class="nav-link" href="pages/safety.html">Safety</a>
+        <a class="nav-link" href="pages/survey.html">Survey</a>
+        <a class="nav-link" href="pages/resources.html">Resources</a>
+        <a class="nav-link" href="pages/guidelines.html">Guidelines</a>
+        <a class="join-call-btn" href="https://meet.google.com/uov-ratx-ayu">📹 Join Workout Call</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="call-banner">
+    <div class="call-banner-inner">
+      <div class="call-banner-text">
+        Live workout call every day at 6:30 AM ET, Monday through Friday.
+        <div class="call-banner-sub">Press "Join Workout Call" below to join. No login needed.</div>
+      </div>
+      <a class="join-call-btn" href="https://meet.google.com/uov-ratx-ayu">📹 Join Workout Call</a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="hero">
+      <h1>Workout Calendar</h1>
+      <p class="hero-sub">Monday through Friday workouts, Saturday and Sunday rest. One calendar, December 7, 2026 through January 8, 2027 (no workouts Christmas Eve, Christmas Day, New Year's Eve, or New Year's Day).</p>
+    </section>
+
+    <section class="theme-legend" aria-label="Daily workout themes">
+      <div class="legend-heading">Daily themes</div>
+      <div class="legend-grid">
+        <div class="legend-item"><span class="legend-dot cat-dance"></span><span class="legend-day">Monday</span><span class="legend-desc">Fun Cardio / Dance</span></div>
+        <div class="legend-item"><span class="legend-dot cat-strength"></span><span class="legend-day">Tuesday</span><span class="legend-desc">Strength Training</span></div>
+        <div class="legend-item"><span class="legend-dot cat-pilates"></span><span class="legend-day">Wednesday</span><span class="legend-desc">Reset: Pilates, Barre &amp; Yoga</span></div>
+        <div class="legend-item"><span class="legend-dot cat-cardio"></span><span class="legend-day">Thursday</span><span class="legend-desc">Full Body / HIIT</span></div>
+        <div class="legend-item"><span class="legend-dot cat-strength"></span><span class="legend-day">Friday</span><span class="legend-desc">Standing Abs / Core</span></div>
+        <div class="legend-item"><span class="legend-dot is-rest-dot"></span><span class="legend-day">Sat &amp; Sun</span><span class="legend-desc">Rest</span></div>
+      </div>
+    </section>
+
+    <div class="archive-banner">
+      <strong>Looking for November?</strong> The November 1–30 calendar has wrapped, but it's archived, not deleted: every day is still fully clickable if you'd like to revisit it or reuse a past workout.
+      <a href="pages/archive-november.html">Visit the November archive →</a>
+    </div>
+
+    <section class="calendar-section" aria-label="Workout calendar">
+      <div id="weeks-container"></div>
+    </section>
+
+    <section class="guidelines-section" aria-label="Guidelines">
+      <h2>Guidelines for the group</h2>
+      <ul id="guidelines-list" class="guidelines-list"></ul>
+      <p><a class="back-link" href="pages/safety.html">Read the full standing-workout safety and modification guide →</a></p>
+      <p><a class="back-link" href="pages/guidelines.html">Getting started, tracking your progress, and the group disclaimer →</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Home Workout Crew, built for the group and made to grow. <a href="pages/watch-party.html">Join the workout call</a> to work out together. Participation is voluntary; see the <a href="pages/guidelines.html#disclaimer">disclaimer</a>.</p>
+  </footer>
+
+  <div id="workout-modal" class="modal-overlay" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close">&times;</button>
+      <p id="modal-meta" class="modal-meta"></p>
+      <h2 id="modal-title" class="modal-title"></h2>
+
+      <div id="modal-video-frame" class="video-frame">
+        <iframe id="modal-iframe" title="Workout video" src="" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+
+      <div id="modal-embed-fallback" class="embed-fallback" hidden>
+        <p>This video's creator doesn't allow it to be played inside other sites. Use the button below to watch it directly on YouTube.</p>
+        <a id="modal-yt-link" class="yt-link" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a>
+      </div>
+
+      <p id="modal-note" class="modal-note" hidden></p>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/calendar.js"></script>
+</body>
+</html>
